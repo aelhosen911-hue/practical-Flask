@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>System Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="dashboard-box">
+        <h1>Users Database Control</h1>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th># ID</th>
+                    <th>User Account</th>
+                    <th>Account Password</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in users %}
+                <tr>
+                    <td><span class="user-id">{{ u[0] }}</span></td>
+                    <td><strong>{{ u[1] }}</strong></td>
+                    <td>{{ u[2] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <a href="/login" class="logout-btn">Sign Out</a>
+    </div>
+</body>
+</html>
